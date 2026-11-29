@@ -6,7 +6,7 @@ kit's grade-local):
 
 - Deep-dip core: keep the highest close of the last 360 bars (6 hours).
   When the close falls 150 bps or more below that high, buy with all cash.
-  Sell when the position is up 200 bps from the entry close (take profit)
+  Sell when the position is up 210 bps from the entry close (take profit)
   or down 300 bps (stop loss). After an exit, wait 60 bars before the next
   dip buy, so one falling market cannot trigger a chain of losing entries.
   The dev window's tradeable structure is a few multi-hour swings, not
@@ -17,7 +17,7 @@ kit's grade-local):
   trading. A dip bought in the last hour would be flattened at the last
   close before it could recover, so late entries only add risk.
 - Insurance: if still flat at scored bar 1200, buy $100 and sell at
-  +40 bps or at bar 1400. That guarantees the 1-trade guardrail even in a
+  +50 bps or at bar 1400. That guarantees the 1-trade guardrail even in a
   window with no 150 bps dip, at an expected cost of about $0.15.
 
 Deterministic: every decision is a pure function of the bars the harness
@@ -42,7 +42,7 @@ REARM_BARS = 60           # wait this long after a dip exit before re-buying
 END_FLAT_BAR = 1380       # scored bar from which everything is sold, no re-entry
 INSURANCE_BAR = 1200      # scored bar at which the insurance trade fires
 INSURANCE_NOTIONAL = 100_000_000   # $100, in quote units (micro-USDC)
-INSURANCE_TP_BPS = 40     # sell the insurance lot this far above its entry
+INSURANCE_TP_BPS = 50     # sell the insurance lot this far above its entry
 INSURANCE_EXIT_BAR = 1400  # ... or at this scored bar, whichever comes first
 MAX_SLIPPAGE_BPS = 100    # 1% past the close the order was decided on
 
