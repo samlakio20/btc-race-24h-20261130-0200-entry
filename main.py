@@ -36,7 +36,7 @@ SYMBOL = "CBBTC"
 
 LOOKBACK_BARS = 360       # 6 hours of closes define the rolling high
 DIP_BPS = 150             # buy when the close is this far below the high
-TAKE_PROFIT_BPS = 200     # sell a dip position this far above its entry
+TAKE_PROFIT_BPS = 210     # sell a dip position this far above its entry
 STOP_LOSS_BPS = 300       # ... or this far below it
 REARM_BARS = 60           # wait this long after a dip exit before re-buying
 END_FLAT_BAR = 1380       # scored bar from which everything is sold, no re-entry
